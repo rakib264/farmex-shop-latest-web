@@ -1,0 +1,13 @@
+export { default as Hero } from "./Hero";
+export { default as Problem } from "./Problem";
+export { default as Solution } from "./Solution";
+export { default as Technology } from "./Technology";
+export { default as HowItWorks } from "./HowItWorks";
+export { default as MarketSize } from "./MarketSize";
+export { default as BusinessModel } from "./BusinessModel";
+export { default as Impact } from "./Impact";
+export { default as Partners } from "./Partners";
+export { default as Team } from "./Team";
+export { default as Traction } from "./Traction";
+export { default as CTA } from "./CTA";
+export { default as Footer } from "./Footer";

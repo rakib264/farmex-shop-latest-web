@@ -1,26 +1,512 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-color: #0d1a0e;
+  color: #e8f5ec;
+}
+
+@layer components {
+  .section-shell {
+    @apply relative overflow-hidden px-5 py-20 sm:px-8 md:px-12 lg:px-16;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-tight text-mist sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply max-w-3xl text-base leading-relaxed text-fog;
+  }
+}
+
+.noise-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(circle at 30% 30%, #ffffff 0.4px, transparent 0.4px);
+  background-size: 3px 3px;
+}
+
+.grid-overlay {
+  background-size: 36px 36px;
+}
+
+.hero-play-ring {
+  animation: hero-play-pulse 2.4s ease-out infinite;
+}
+
+.hero-play-ring--delayed {
+  animation-delay: 1.2s;
+}
+
+@keyframes hero-play-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.hero-scroll-line {
+  animation: hero-scroll-drop 2s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-drop {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    transform-origin: top;
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-play-ring,
+  .hero-scroll-line {
+    animation: none;
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.partners-marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .partners-marquee .marquee-clone {
+    display: none;
+  }
+
+  .impact-path-pulse {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  .impact-node-ring {
+    animation: none;
+  }
+}
+
+@keyframes impact-path-travel {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.impact-path-pulse {
+  animation: impact-path-travel 2.8s ease-in-out infinite;
+}
+
+@keyframes impact-node-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.impact-node-ring {
+  animation: impact-node-pulse 2.2s ease-out infinite;
+}
+
+/* ── Traction bento stats ── */
+.traction-stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #1e4429 0%, #1a3d22 48%, #17361f 100%);
+  border: 1px solid rgba(255, 220, 80, 0.15);
+  border-radius: 1.125rem;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 220, 80, 0.08);
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.traction-stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.07) 0%, transparent 52%);
+  pointer-events: none;
+}
+
+.traction-stat-card__shine {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 80, 0.28), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.traction-stat-card--hero {
+  background: linear-gradient(160deg, #224a2e 0%, #1a3d22 45%, #142f1b 100%);
+}
+
+.traction-stat-card--hero::after {
+  content: "";
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 70%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.1) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.traction-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 220, 80, 0.38);
+  box-shadow:
+    0 14px 42px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(255, 220, 80, 0.06),
+    inset 0 1px 0 rgba(255, 220, 80, 0.16);
+}
+
+.traction-stat-card:hover .traction-stat-icon-badge {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow: 0 0 24px rgba(74, 222, 128, 0.12);
+}
+
+.traction-stat-icon-badge {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 0.875rem;
+  background: rgba(74, 222, 128, 0.07);
+  border: 1px solid rgba(74, 222, 128, 0.22);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.06);
+  transition:
+    border-color 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.traction-stat-icon-badge svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.traction-stat-icon-badge--hero {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+}
+
+.traction-stat-icon-badge--hero svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (max-width: 639px) {
+  .traction-stat-icon-badge {
+    right: 1rem;
+    top: 1rem;
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: 0.75rem;
+  }
+
+  .traction-stat-icon-badge svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .traction-stat-icon-badge--hero {
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+
+  .traction-stat-icon-badge--hero svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .traction-stat-icon-badge {
+    right: 1.5rem;
+    top: 1.5rem;
+    width: 3.125rem;
+    height: 3.125rem;
+  }
+
+  .traction-stat-icon-badge svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .traction-stat-icon-badge--hero {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .traction-stat-icon-badge--hero svg {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .traction-stat-icon-badge {
+    width: 3.375rem;
+    height: 3.375rem;
+  }
+
+  .traction-stat-icon-badge svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .traction-stat-icon-badge--hero {
+    width: 3.875rem;
+    height: 3.875rem;
+  }
+
+  .traction-stat-icon-badge--hero svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.traction-stat-card__noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+.traction-stat-number {
+  font-family: var(--font-stat), sans-serif;
+  font-weight: 800;
+  color: #f5f0e0;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+
+.traction-stat-label {
+  font-size: clamp(0.625rem, 2.8vw, 0.6875rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(168, 197, 176, 0.85);
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .traction-stat-label {
+    letter-spacing: 0.22em;
+  }
+}
+
+.traction-satisfaction-arc {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 339.292;
+  stroke-dashoffset: 339.292;
+  opacity: 0.55;
+}
+
+.traction-satisfaction-arc.is-visible {
+  animation: traction-arc-fill 1.8s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes traction-arc-fill {
+  to {
+    stroke-dashoffset: 16.965;
+  }
+}
+
+.traction-satisfaction-ring {
+  position: absolute;
+  top: 50%;
+  right: -0.25rem;
+  width: 4.75rem;
+  height: 4.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.traction-satisfaction-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 640px) {
+  .traction-satisfaction-ring {
+    right: 0;
+    width: 6.25rem;
+    height: 6.25rem;
+    opacity: 0.88;
+  }
+}
+
+@media (min-width: 1024px) {
+  .traction-satisfaction-ring {
+    right: 0.25rem;
+    width: 7.25rem;
+    height: 7.25rem;
+    opacity: 0.92;
+  }
+}
+
+.traction-bento__satisfaction {
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .traction-bento__satisfaction {
+    min-height: 168px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traction-satisfaction-arc.is-visible {
+    animation: none;
+    stroke-dashoffset: 16.965;
+  }
+
+  .traction-stat-card:hover {
+    transform: none;
+  }
+}
+
+.traction-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.traction-bento__hero {
+  min-width: 0;
+  width: 100%;
+}
+
+.traction-bento__side {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "customers"
+    "categories"
+    "satisfaction"
+    "farms"
+    "community";
+  min-width: 0;
+  width: 100%;
+}
+
+.traction-bento__customers {
+  grid-area: customers;
+}
+
+.traction-bento__categories {
+  grid-area: categories;
+}
+
+.traction-bento__satisfaction {
+  grid-area: satisfaction;
+}
+
+.traction-bento__farms {
+  grid-area: farms;
+}
+
+.traction-bento__community {
+  grid-area: community;
+}
+
+@media (min-width: 640px) {
+  .traction-bento {
+    gap: 1rem;
+  }
+
+  .traction-bento__side {
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      "customers categories"
+      "satisfaction satisfaction"
+      "farms community";
+  }
+}
+
+@media (min-width: 1024px) {
+  .traction-bento {
+    grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr);
+    align-items: stretch;
+    gap: 1.125rem;
+  }
+
+  .traction-bento__side {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-rows: minmax(148px, auto) minmax(168px, auto) minmax(152px, auto);
+    grid-template-areas:
+      "customers customers categories"
+      "satisfaction satisfaction community"
+      "farms farms community";
+  }
 }
