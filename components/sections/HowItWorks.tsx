@@ -89,9 +89,9 @@ export default function HowItWorks() {
   const setStep = useCallback((id: string) => setActiveId(id), []);
 
   return (
-    <section id="how-it-works" className="section-shell bg-soil">
+    <section id="how-it-works" className="section-shell bg-background">
       <div className="noise-layer" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-25" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
 
       <div className="relative mx-auto w-full max-w-7xl">
         <SectionLabel>FARM TO DOOR</SectionLabel>
@@ -109,7 +109,7 @@ export default function HowItWorks() {
                 (chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-leaf/25 bg-canopy/40 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-data sm:text-xs"
+                    className="chip font-mono text-[10px] font-medium uppercase tracking-wider"
                   >
                     {chip}
                   </span>
@@ -140,14 +140,14 @@ export default function HowItWorks() {
                       className={cn(
                         "group relative w-full overflow-hidden rounded-2xl border p-4 text-left sm:p-5",
                         isActive
-                          ? "border-leaf/40 bg-canopy/60 shadow-[0_0_36px_rgba(46,204,113,0.14)]"
-                          : "border-leaf/15 bg-canopy/25 hover:border-leaf/28 hover:bg-canopy/38",
+                          ? "border-primary/40 bg-card shadow-md"
+                          : "border-border bg-muted hover:border-primary/30 hover:bg-card",
                       )}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="step-active-bar"
-                          className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-leaf shadow-[0_0_12px_rgba(46,204,113,0.6)]"
+                          className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-primary shadow-none"
                           transition={springSnappy}
                         />
                       )}
@@ -159,22 +159,22 @@ export default function HowItWorks() {
                           className={cn(
                             "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border",
                             isActive
-                              ? "border-leaf/40 bg-leaf/15 text-leaf"
-                              : "border-leaf/20 bg-soil/50 text-fog group-hover:border-leaf/30 group-hover:text-leaf",
+                              ? "border-primary/40 bg-primary/12 text-primary"
+                              : "border-border bg-card text-muted-foreground group-hover:border-primary/30 group-hover:text-primary",
                           )}
                         >
                           <Icon className="h-4 w-4" strokeWidth={2.2} />
                         </motion.div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="font-mono text-xs text-data">
+                          <p className="font-mono text-xs text-muted-foreground">
                             {step.id}
                           </p>
                           <motion.p
                             layout
                             className={cn(
                               "mt-0.5 font-display text-lg sm:text-xl",
-                              isActive ? "text-mist" : "text-mist/85",
+                              isActive ? "text-foreground" : "text-foreground",
                             )}
                           >
                             {step.title}
@@ -202,7 +202,7 @@ export default function HowItWorks() {
                                 }}
                                 className="overflow-hidden"
                               >
-                                <p className="text-sm leading-relaxed text-fog">
+                                <p className="text-sm leading-relaxed text-muted-foreground">
                                   {step.copy}
                                 </p>
                               </motion.div>
@@ -220,22 +220,22 @@ export default function HowItWorks() {
           {/* App showcase */}
           <div className="order-1 lg:order-2">
             <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-              <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-br from-leaf/15 via-data/5 to-transparent blur-2xl" />
-              <div className="pointer-events-none absolute -right-4 top-1/4 h-40 w-40 rounded-full bg-leaf/10 blur-3xl" />
+              <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-br from-primary/15 via-chart-2/5 to-transparent blur-2xl" />
+              <div className="pointer-events-none absolute -right-4 top-1/4 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
 
-              <div className="relative overflow-hidden rounded-2xl border border-leaf/25 bg-gradient-to-br from-canopy/50 via-soil/90 to-canopy/30 p-4 sm:p-6">
-                <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-30" />
+              <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-card/50 via-background/90 to-card/30 p-4 sm:p-6">
+                <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
 
                 <div className="relative mb-4 flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-data">
+                    <p className="eyebrow tracking-[0.25em]">
                       Farmex consumer app
                     </p>
-                    <p className="mt-0.5 font-display text-lg text-mist">
+                    <p className="mt-0.5 font-display text-lg text-foreground">
                       Pickup → Fresh → Order
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-leaf/30 bg-leaf/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-leaf sm:text-xs">
+                  <span className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-primary sm:text-xs">
                     Live prototype
                   </span>
                 </div>
@@ -275,11 +275,11 @@ export default function HowItWorks() {
                         animate={{
                           opacity: isFocused ? 1 : 0,
                           backgroundColor: isFocused
-                            ? "rgba(46, 204, 113, 0.06)"
-                            : "rgba(13, 26, 14, 0)",
+                            ? "color-mix(in oklab, var(--primary) 8%, transparent)"
+                            : "transparent",
                           boxShadow: isFocused
-                            ? "inset 0 0 0 1px rgba(46,204,113,0.25), 0 0 40px rgba(46,204,113,0.08)"
-                            : "inset 0 0 0 1px rgba(46,204,113,0), 0 0 0 rgba(46,204,113,0)",
+                            ? "inset 0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent), var(--glow-soft)"
+                            : "inset 0 0 0 1px transparent, 0 0 0 transparent",
                         }}
                         transition={{ duration: 0.45, ease }}
                       />
@@ -297,8 +297,8 @@ export default function HowItWorks() {
                       animate={{
                         backgroundColor:
                           active.screen === "hub"
-                            ? "rgba(13,26,14,0)"
-                            : "rgba(13,26,14,0.35)",
+                            ? "transparent"
+                            : "var(--scrim)",
                       }}
                       transition={{ duration: 0.45, ease }}
                     />
@@ -307,8 +307,8 @@ export default function HowItWorks() {
                       animate={{
                         backgroundColor:
                           active.screen === "browse"
-                            ? "rgba(13,26,14,0)"
-                            : "rgba(13,26,14,0.35)",
+                            ? "transparent"
+                            : "var(--scrim)",
                       }}
                       transition={{ duration: 0.45, ease }}
                     />
@@ -317,8 +317,8 @@ export default function HowItWorks() {
                       animate={{
                         backgroundColor:
                           active.screen === "track"
-                            ? "rgba(13,26,14,0)"
-                            : "rgba(13,26,14,0.35)",
+                            ? "transparent"
+                            : "var(--scrim)",
                       }}
                       transition={{ duration: 0.45, ease }}
                     />
@@ -339,7 +339,7 @@ export default function HowItWorks() {
                     {!reduceMotion && (
                       <>
                         <motion.span
-                          className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-leaf/35 sm:h-16 sm:w-16"
+                          className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/35 sm:h-16 sm:w-16"
                           animate={{ scale: [1, 1.55], opacity: [0.4, 0] }}
                           transition={{
                             duration: 2.4,
@@ -348,7 +348,7 @@ export default function HowItWorks() {
                           }}
                         />
                         <motion.span
-                          className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-leaf/15 sm:h-10 sm:w-10"
+                          className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 sm:h-10 sm:w-10"
                           animate={{ scale: [0.95, 1.2], opacity: [0.35, 0.1] }}
                           transition={{
                             duration: 2.4,
@@ -359,7 +359,7 @@ export default function HowItWorks() {
                         />
                       </>
                     )}
-                    <span className="relative block h-3 w-3 rounded-full border-2 border-mist bg-leaf shadow-[0_0_18px_rgba(46,204,113,0.75)] sm:h-3.5 sm:w-3.5" />
+                    <span className="relative block h-3 w-3 rounded-full border-2 border-foreground bg-primary shadow-glow-primary sm:h-3.5 sm:w-3.5" />
                   </motion.div>
 
                   {/* Action pills - Pickup · Book a fresh · Place Order */}
@@ -380,17 +380,17 @@ export default function HowItWorks() {
                         <motion.span
                           animate={{
                             borderColor: isActive
-                              ? "rgba(232,245,236,0.35)"
-                              : "rgba(46,204,113,0.45)",
+                              ? "color-mix(in oklab, var(--foreground) 35%, transparent)"
+                              : "color-mix(in oklab, var(--primary) 45%, transparent)",
                             backgroundColor: isActive
-                              ? "rgba(46,204,113,0.95)"
-                              : "rgba(8,18,10,0.92)",
+                              ? "var(--primary)"
+                              : "color-mix(in oklab, var(--card) 92%, transparent)",
                             color: isActive
-                              ? "rgba(13,26,14,1)"
-                              : "rgba(232,245,236,0.95)",
+                              ? "var(--primary-foreground)"
+                              : "var(--foreground)",
                             boxShadow: isActive
-                              ? "0 6px 24px rgba(46,204,113,0.45), 0 0 0 1px rgba(255,255,255,0.12) inset"
-                              : "0 4px 16px rgba(0,0,0,0.55), 0 0 0 1px rgba(46,204,113,0.2) inset",
+                              ? "var(--glow-primary), 0 0 0 1px var(--hairline) inset"
+                              : "var(--shadow-md), 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent) inset",
                           }}
                           transition={{ duration: 0.38, ease }}
                           className="inline-block whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-wide shadow-lg backdrop-blur-sm sm:px-3.5 sm:py-2 sm:text-[11px]"
@@ -402,7 +402,7 @@ export default function HowItWorks() {
                   })}
                 </div>
 
-                <p className="relative mt-4 text-center text-xs text-fog/60">
+                <p className="relative mt-4 text-center text-xs text-muted-foreground">
                   Mirpur pilot · Real farms on map · Sub-30-minute last mile
                 </p>
               </div>

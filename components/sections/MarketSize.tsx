@@ -70,7 +70,7 @@ function MarketDiagram({
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px]">
-      <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-br from-leaf/5 via-transparent to-data/5" />
+      <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-br from-primary/5 via-transparent to-chart-2/5" />
 
       {tiers.map((tier) => {
         const isActive = activeId === tier.id;
@@ -84,17 +84,17 @@ function MarketDiagram({
               style={{ inset: `${tier.inset}%` }}
               animate={{
                 borderColor: isActive
-                  ? "rgba(245,200,66,0.9)"
+                  ? "color-mix(in oklab, var(--chart-3) 90%, transparent)"
                   : isDimmed
-                    ? "rgba(245,200,66,0.15)"
-                    : "rgba(245,200,66,0.45)",
+                    ? "color-mix(in oklab, var(--chart-3) 15%, transparent)"
+                    : "color-mix(in oklab, var(--chart-3) 45%, transparent)",
                 backgroundColor: isActive
-                  ? "rgba(245,200,66,0.18)"
+                  ? "color-mix(in oklab, var(--chart-3) 18%, transparent)"
                   : isDimmed
-                    ? "rgba(245,200,66,0.03)"
-                    : "rgba(245,200,66,0.08)",
+                    ? "color-mix(in oklab, var(--chart-3) 3%, transparent)"
+                    : "color-mix(in oklab, var(--chart-3) 8%, transparent)",
                 boxShadow: isActive
-                  ? "0 0 48px rgba(245,200,66,0.35), inset 0 0 24px rgba(245,200,66,0.1)"
+                  ? "var(--glow-accent), inset 0 0 24px color-mix(in oklab, var(--chart-3) 10%, transparent)"
                   : "none",
                 scale: isActive && !reduceMotion ? 1.04 : 1,
               }}
@@ -106,10 +106,10 @@ function MarketDiagram({
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-center justify-center px-3 text-center"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-data sm:text-[11px]">
+                  <p className="eyebrow tracking-[0.18em] sm:text-[11px]">
                     Target
                   </p>
-                  <p className="mt-0.5 font-display text-2xl font-bold leading-none text-solar sm:text-3xl">
+                  <p className="mt-0.5 stat-value text-2xl leading-none sm:text-3xl">
                     10%
                   </p>
                 </motion.div>
@@ -125,12 +125,12 @@ function MarketDiagram({
             style={{ inset: `${tier.inset}%` }}
             animate={{
               borderColor: isActive
-                ? "rgba(46,204,113,0.85)"
+                ? "color-mix(in oklab, var(--primary) 85%, transparent)"
                 : isDimmed
-                  ? "rgba(46,204,113,0.1)"
-                  : "rgba(46,204,113,0.35)",
+                  ? "color-mix(in oklab, var(--primary) 10%, transparent)"
+                  : "color-mix(in oklab, var(--primary) 35%, transparent)",
               boxShadow: isActive
-                ? "0 0 36px rgba(46,204,113,0.25), inset 0 0 20px rgba(46,204,113,0.06)"
+                ? "var(--glow-primary), inset 0 0 20px color-mix(in oklab, var(--primary) 8%, transparent)"
                 : "none",
               scale: isActive && !reduceMotion ? 1.015 : 1,
               opacity: isDimmed ? 0.35 : 1,
@@ -151,13 +151,13 @@ function MarketDiagram({
             transition={{ duration: 0.3, ease }}
             className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-data">
+            <p className="eyebrow tracking-[0.2em]">
               {active.label}
             </p>
-            <p className="mt-1 font-display text-3xl font-bold text-solar sm:text-4xl">
+            <p className="mt-1 stat-value text-3xl sm:text-4xl">
               {active.value}
             </p>
-            <p className="mt-1 max-w-[140px] text-[10px] leading-snug text-fog sm:text-xs">
+            <p className="mt-1 max-w-[140px] text-[10px] leading-snug text-muted-foreground sm:text-xs">
               {active.fullName}
             </p>
           </motion.div>
@@ -175,10 +175,10 @@ export default function MarketSize() {
   const activate = useCallback((id: TierId) => setActiveId(id), []);
 
   return (
-    <section id="market" className="section-shell overflow-hidden bg-soil">
+    <section id="market" className="section-shell overflow-hidden bg-background">
       <div className="noise-layer" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-20" />
-      <div className="pointer-events-none absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-leaf/6 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
+      <div className="pointer-events-none absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-primary/6 blur-3xl" />
 
       <div className="relative mx-auto w-full max-w-7xl">
         <SectionLabel>MARKET SIZE</SectionLabel>
@@ -189,7 +189,7 @@ export default function MarketSize() {
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
           {/* Tier cards */}
           <div className="order-2 lg:order-1">
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-fog/70">
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
               Hover or tap each tier to explore the funnel
             </p>
 
@@ -213,41 +213,40 @@ export default function MarketSize() {
                     className={cn(
                       "group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-shadow sm:p-5",
                       isActive
-                        ? "border-leaf/45 bg-canopy/55 shadow-[0_0_32px_rgba(46,204,113,0.12)]"
-                        : "border-leaf/15 bg-canopy/25 hover:border-leaf/28",
-                      isDimmed && "opacity-55 hover:opacity-80",
+                        ? "border-primary/40 bg-card shadow-md"
+                        : "border-border bg-muted hover:border-primary/30 hover:bg-card",
+                      isDimmed && "opacity-[0.88] hover:opacity-100",
                     )}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="market-active-bar"
-                        className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-leaf shadow-[0_0_12px_rgba(46,204,113,0.5)]"
+                        className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-primary shadow-none"
                         transition={springSnappy}
                       />
                     )}
 
                     <div className="flex items-start justify-between gap-4 pl-2">
                       <div className="min-w-0 flex-1">
-                        <p className="font-mono text-xs uppercase tracking-[0.2em] text-data">
+                        <p className="eyebrow text-[11px] tracking-[0.2em]">
                           {tier.label}
                         </p>
                         <p
                           className={cn(
                             "mt-1 font-display text-3xl font-bold transition-colors sm:text-4xl",
-                            isActive ? "text-solar" : "text-solar/75",
                           )}
                         >
                           {tier.value}
                         </p>
-                        <p className="mt-1 text-sm text-fog">{tier.desc}</p>
+                        <p className="mt-1 text-sm text-muted-foreground">{tier.desc}</p>
                       </div>
 
                       <div
                         className={cn(
                           "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition",
                           isActive
-                            ? "border-leaf/40 bg-leaf/15 text-leaf"
-                            : "border-leaf/15 bg-soil/50 text-fog/60",
+                            ? "border-primary/40 bg-primary/12 text-primary"
+                            : "border-border bg-card text-muted-foreground",
                         )}
                       >
                         {tier.id === "target" ? (
@@ -267,7 +266,7 @@ export default function MarketSize() {
                           animate={{ opacity: 1, height: "auto", marginTop: 12 }}
                           exit={{ opacity: 0, height: 0, marginTop: 0 }}
                           transition={{ duration: 0.28, ease }}
-                          className="overflow-hidden pl-2 text-sm leading-relaxed text-fog/90"
+                          className="overflow-hidden pl-2 text-sm leading-relaxed text-muted-foreground"
                         >
                           {tier.insight}
                         </motion.p>
@@ -286,9 +285,9 @@ export default function MarketSize() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, ease }}
-              className="relative w-full max-w-md rounded-2xl border border-leaf/20 bg-canopy/30 p-6 sm:p-8"
+              className="surface relative w-full max-w-md p-6 sm:p-8"
             >
-              <div className="pointer-events-none absolute inset-0 rounded-2xl bg-grid-overlay opacity-25" />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl bg-grid-overlay opacity-70" />
               <MarketDiagram activeId={activeId} reduceMotion={!!reduceMotion} />
             </motion.div>
 
@@ -299,51 +298,51 @@ export default function MarketSize() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35, ease }}
-                className="mt-6 w-full max-w-md rounded-xl border border-leaf/20 bg-soil/80 px-5 py-4 backdrop-blur-sm"
+                className="mt-6 w-full max-w-md rounded-xl border border-primary/20 bg-background/80 px-5 py-4 backdrop-blur-sm"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-data">
+                <p className="eyebrow tracking-[0.2em]">
                   Analyst view · {active.label}
                 </p>
-                <p className="mt-2 font-display text-lg text-mist">{active.fullName}</p>
-                <p className="mt-1 text-sm text-fog">{active.analystNote}</p>
+                <p className="mt-2 font-display text-lg text-foreground">{active.fullName}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{active.analystNote}</p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {activeId === "tam" && (
                     <>
-                      <span className="rounded-full border border-leaf/25 bg-canopy/50 px-2.5 py-0.5 text-xs text-fog">
+                      <span className="chip px-2.5 py-0.5">
                         Urban e-grocery
                       </span>
-                      <span className="rounded-full border border-leaf/25 bg-canopy/50 px-2.5 py-0.5 text-xs text-fog">
+                      <span className="chip px-2.5 py-0.5">
                         Bangladesh metros
                       </span>
                     </>
                   )}
                   {activeId === "sam" && (
                     <>
-                      <span className="rounded-full border border-leaf/25 bg-canopy/50 px-2.5 py-0.5 text-xs text-fog">
+                      <span className="chip px-2.5 py-0.5">
                         17% of TAM
                       </span>
-                      <span className="rounded-full border border-leaf/25 bg-canopy/50 px-2.5 py-0.5 text-xs text-fog">
+                      <span className="chip px-2.5 py-0.5">
                         Rooftop viable
                       </span>
                     </>
                   )}
                   {activeId === "som" && (
                     <>
-                      <span className="rounded-full border border-leaf/25 bg-canopy/50 px-2.5 py-0.5 text-xs text-fog">
+                      <span className="chip px-2.5 py-0.5">
                         50 hub rollout
                       </span>
-                      <span className="rounded-full border border-leaf/25 bg-canopy/50 px-2.5 py-0.5 text-xs text-fog">
+                      <span className="chip px-2.5 py-0.5">
                         15% of SAM
                       </span>
                     </>
                   )}
                   {activeId === "target" && (
                     <>
-                      <span className="rounded-full border border-solar/30 bg-solar/10 px-2.5 py-0.5 text-xs text-solar">
+                      <span className="rounded-full border border-chart-3/30 bg-chart-3/10 px-2.5 py-0.5 text-xs font-medium text-chart-3">
                         $30M ARR
                       </span>
-                      <span className="rounded-full border border-solar/30 bg-solar/10 px-2.5 py-0.5 text-xs text-solar">
+                      <span className="rounded-full border border-chart-3/30 bg-chart-3/10 px-2.5 py-0.5 text-xs font-medium text-chart-3">
                         10% SOM share
                       </span>
                     </>

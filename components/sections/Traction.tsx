@@ -8,7 +8,7 @@ const STAGGER_MS = 140;
 
 const ICON_STROKE = {
   fill: "none" as const,
-  stroke: "#4ade80",
+  stroke: "var(--primary)",
   strokeWidth: 1.75,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
@@ -152,14 +152,6 @@ function useCountUp(value: number, visible: boolean, delayMs: number) {
   return current;
 }
 
-function CardNoise() {
-  return (
-    <svg className="traction-stat-card__noise" aria-hidden="true">
-      <rect width="100%" height="100%" filter="url(#traction-card-noise)" />
-    </svg>
-  );
-}
-
 function CardShine() {
   return <div className="traction-stat-card__shine" aria-hidden="true" />;
 }
@@ -203,7 +195,6 @@ function StatCard({
     <article
       className={`traction-stat-card relative flex w-full min-w-0 flex-col justify-between p-5 sm:p-7 lg:p-8 ${isHero ? "traction-stat-card--hero" : ""} ${className}`}
     >
-      <CardNoise />
       <CardShine />
       <StatIcon type={icon} hero={isHero} />
       <div className="relative z-[1] flex min-w-0 flex-1 flex-col justify-center pr-12 sm:pr-16 lg:pr-[4.5rem]">
@@ -224,13 +215,12 @@ function SatisfactionCard({ visible, delayIndex }: { visible: boolean; delayInde
 
   return (
     <article className="traction-stat-card traction-bento__satisfaction relative flex w-full min-w-0 flex-col p-5 sm:p-7 lg:p-8">
-      <CardNoise />
       <CardShine />
       <StatIcon type="satisfaction" />
       <div className="relative z-[1] flex min-h-[4.5rem] min-w-0 flex-1 flex-col justify-center pr-12 sm:min-h-[5.5rem] sm:pr-16 lg:pr-20">
         <div className="traction-satisfaction-ring" aria-hidden="true">
           <svg viewBox="0 0 128 128">
-            <circle cx="64" cy="64" r="54" stroke="rgba(255,220,80,0.07)" strokeWidth="3" fill="none" />
+            <circle cx="64" cy="64" r="54" stroke="var(--border)" strokeWidth="3" fill="none" />
             <circle
               cx="64"
               cy="64"
@@ -255,7 +245,6 @@ function BuiltFarmsCard({ visible, delayIndex }: { visible: boolean; delayIndex:
 
   return (
     <article className="traction-stat-card traction-bento__farms relative flex w-full min-w-0 min-h-[120px] flex-col justify-between p-5 sm:min-h-[152px] sm:p-7 lg:p-8">
-      <CardNoise />
       <CardShine />
       <StatIcon type="farms" />
       <div className="relative z-[1] flex min-w-0 flex-1 flex-col justify-center pr-12 sm:pr-16">
@@ -273,21 +262,10 @@ export default function Traction() {
     <section
       id="traction"
       ref={ref}
-      className="section-shell overflow-hidden"
-      style={{ backgroundColor: "#0f2d1a" }}
+      className="section-shell overflow-hidden bg-card"
     >
       <div className="noise-layer" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-[0.05]" />
-      <div className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-[#4ade80]/[0.06] blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-1/4 h-80 w-80 rounded-full bg-[#f5c842]/[0.04] blur-3xl" />
-
-      <svg aria-hidden className="absolute h-0 w-0 overflow-hidden">
-        <defs>
-          <filter id="traction-card-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" />
-          </filter>
-        </defs>
-      </svg>
+      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
 
       <div className="relative mx-auto w-full max-w-7xl">
         <div className="max-w-2xl">
@@ -295,7 +273,7 @@ export default function Traction() {
           <h2 className="section-title mt-4 text-[clamp(1.75rem,6vw,3rem)] leading-tight">
             Proof From the Ground: Farms, Customers, Communities
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-fog sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             Real numbers from live farms, growing communities, and the people we serve across
             Bangladesh.
           </p>

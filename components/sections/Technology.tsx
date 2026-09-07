@@ -37,9 +37,8 @@ const technologies = [
   },
   {
     name: "AI Disease Detection",
-    image:
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=240&h=240&fit=crop&q=80",
-    alt: "Smart agriculture crop health monitoring",
+    image: "/images/pitch/cucumber-close.jpg",
+    alt: "Close-up crop inspection - AI leaf and fruit disease detection",
   },
   {
     name: "Smart Monitoring",
@@ -67,9 +66,9 @@ function TechBadge({
         delay: reduceMotion ? 0 : 0.12 + index * 0.11,
       }}
       whileHover={reduceMotion ? {} : { y: -3, scale: 1.02 }}
-      className="group flex items-center gap-3 rounded-full border border-leaf/30 bg-gradient-to-r from-moss via-canopy to-moss/90 p-1.5 pr-4 shadow-[0_4px_24px_rgba(0,0,0,0.25)] sm:gap-3.5 sm:pr-5"
+      className="group flex items-center gap-3 rounded-full border border-border bg-surface-raised p-1.5 pr-4 shadow-xs transition-colors duration-300 hover:border-primary/35 sm:gap-3.5 sm:pr-5"
     >
-      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-mist/25 shadow-inner sm:h-12 sm:w-12">
+      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-border sm:h-12 sm:w-12">
         <Image
           src={tech.image}
           alt={tech.alt}
@@ -83,7 +82,7 @@ function TechBadge({
           }
         />
       </div>
-      <span className="font-display text-sm font-medium text-mist sm:text-base">
+      <span className="font-display text-sm font-medium text-foreground sm:text-base">
         {tech.name}
       </span>
     </motion.article>
@@ -94,15 +93,10 @@ export default function Technology() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="technology"
-      className="section-shell overflow-hidden bg-canopy"
-    >
+    <section id="technology" className="section-shell overflow-hidden bg-card">
       <div className="noise-layer" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-20" />
-      <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-leaf/8 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-data/8 blur-3xl" />
-
+      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
+      
       <div className="relative mx-auto w-full max-w-7xl">
         <SectionLabel>Technology</SectionLabel>
 
@@ -115,11 +109,10 @@ export default function Technology() {
             transition={{ duration: 0.65, ease }}
             className="relative mx-auto w-full max-w-lg lg:max-w-none"
           >
-            <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-leaf/20 via-data/10 to-transparent blur-2xl" />
-
+            
             {/* Pitch-inspired gradient frame */}
-            <div className="relative rounded-[1.75rem] bg-gradient-to-br from-leaf via-data/80 to-moss p-[3px] shadow-[0_0_60px_rgba(46,204,113,0.15)] sm:rounded-[2rem] sm:p-1">
-              <div className="overflow-hidden rounded-[1.6rem] bg-soil sm:rounded-[1.85rem]">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-1.5 shadow-lg sm:rounded-[2rem]">
+              <div className="overflow-hidden rounded-[1.4rem] bg-background sm:rounded-[1.6rem]">
                 <Image
                   src="/images/pitch/farm-tech.png"
                   alt="Farmex rooftop farm collage - vertical towers, aquaponics tanks, and fresh produce in Dhanmondi"
@@ -137,7 +130,7 @@ export default function Technology() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4, duration: 0.4, ease }}
-              className="absolute -bottom-3 -right-2 rounded-full border border-leaf/30 bg-soil/90 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-data backdrop-blur-sm sm:-bottom-4 sm:-right-4 sm:text-xs"
+              className="absolute -bottom-3 -right-2 rounded-full border border-border bg-popover px-3 py-1 eyebrow tracking-wider shadow-sm sm:-bottom-4 sm:-right-4 sm:text-xs"
             >
               Dhanmondi · Live site
             </motion.span>
@@ -176,15 +169,15 @@ export default function Technology() {
                   delay: reduceMotion ? 0 : 0.65,
                   ease,
                 }}
-                className="w-1.5 origin-top shrink-0 rounded-full bg-gradient-to-b from-data via-leaf to-leaf/40 shadow-[0_0_16px_rgba(0,255,179,0.35)]"
+                className="w-1 origin-top shrink-0 rounded-full bg-gradient-to-b from-primary to-primary/25"
                 aria-hidden
               />
 
               <div className="min-w-0">
-                <h2 className="font-display text-2xl font-semibold leading-tight text-mist sm:text-3xl lg:text-4xl">
+                <h2 className="section-title">
                   1 Farm. 6 Tech. 30 Families. Zero Carbon.
                 </h2>
-                <p className="mt-4 max-w-lg text-base leading-relaxed text-fog sm:text-lg">
+                <p className="section-copy mt-4">
                   Our first live rooftop farm in Dhanmondi - solar powered,
                   employing 3, and feeding a neighborhood.
                 </p>
@@ -201,7 +194,7 @@ export default function Technology() {
                           delay: reduceMotion ? 0 : 0.75 + i * 0.08,
                           ease,
                         }}
-                        className="rounded-full border border-leaf/25 bg-soil/60 px-3 py-1 text-xs text-fog"
+                        className="chip"
                       >
                         {stat}
                       </motion.span>

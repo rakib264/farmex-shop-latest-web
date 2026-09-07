@@ -43,12 +43,12 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-leaf/10 bg-[#050D06] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
+    <footer className="border-t border-border bg-sidebar px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
       <div className="mx-auto w-full max-w-7xl">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-md">
             <FarmexLogo variant="footer" asLink />
-            <p className="mt-5 text-sm leading-relaxed text-fog">
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Navigating the future of urban farming - hyper-local rooftop
               farms, precision systems, and farm-to-door delivery across
               Bangladesh.
@@ -56,9 +56,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:text-right">
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-fog/60">
-              Connect
-            </p>
+            <p className="eyebrow">Connect</p>
             <div className="mt-4 flex flex-wrap gap-3 lg:justify-end">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
@@ -70,9 +68,9 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="group inline-flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-mist transition duration-300 hover:border-leaf/35 hover:bg-leaf/10 hover:text-leaf"
+                    className="group inline-flex items-center gap-2.5 rounded-xl border border-border bg-card px-4 py-2.5 text-sm text-foreground transition-colors duration-300 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-leaf/15 bg-leaf/10 text-leaf transition duration-300 group-hover:border-leaf/35 group-hover:bg-leaf/15">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary/15">
                       <Icon className="h-4 w-4" />
                     </span>
                     {social.name}
@@ -83,9 +81,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-leaf/10 pt-6 text-sm text-fog/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Farmex Shop Ltd.</p>
-          <p className="font-display text-fog/60">
+          <p className="font-display text-muted-foreground">
             Everyone can be a little green.
           </p>
         </div>

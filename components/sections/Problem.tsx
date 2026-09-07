@@ -27,7 +27,7 @@ const featuredProblems = [
     copy: "350,000 rooftops idle in Dhaka, 875M sq. ft. growing nothing.",
     image: "/images/pitch/dhaka-rooftops.png",
     alt: "Dense Dhaka skyline with thousands of unused flat rooftops",
-    accent: "from-data to-leaf",
+    accent: "from-chart-2 to-primary",
     icon: Warehouse,
   },
   {
@@ -38,9 +38,9 @@ const featuredProblems = [
     copy: "76% of Bangladesh's food is adulterated - what you eat is unsafe.",
     image: "/images/pitch/food-adulteration.png",
     alt: "Fresh produce undermined by widespread food adulteration",
-    accent: "from-red-500/80 to-solar",
+    accent: "from-destructive to-chart-3",
     icon: AlertTriangle,
-    overlay: "from-red-950/50 via-soil/20 to-transparent",
+    overlay: "from-destructive/25 via-transparent to-transparent",
   },
   {
     id: "inflation",
@@ -50,7 +50,7 @@ const featuredProblems = [
     copy: "Fragmented supply chains inflate food prices 7-15% for every consumer.",
     image: "/images/pitch/supply_chain.png",
     alt: "Bangladesh supply chain fragmentation driving food costs up",
-    accent: "from-solar to-leaf/60",
+    accent: "from-chart-3 to-primary",
     icon: TrendingUp,
   },
 ];
@@ -116,8 +116,8 @@ function FeaturedProblem({
         className={cn(
           "relative min-h-[140px] flex-1 overflow-hidden rounded-2xl border transition duration-300 sm:min-h-[160px]",
           isActive
-            ? "border-leaf/40 shadow-[0_0_40px_rgba(46,204,113,0.15)]"
-            : "border-leaf/15 group-hover:border-leaf/30",
+            ? "border-primary/45 shadow-md"
+            : "border-border group-hover:border-primary/35",
         )}
       >
         <Image
@@ -132,14 +132,14 @@ function FeaturedProblem({
             className={cn("absolute inset-0 bg-gradient-to-t", problem.overlay)}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-soil via-soil/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-card via-card/88 to-transparent" />
 
-        <div className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg border border-leaf/30 bg-soil/80 backdrop-blur-sm sm:left-4 sm:top-4 sm:h-9 sm:w-9">
-          <Icon className="h-4 w-4 text-leaf" strokeWidth={2.2} />
+        <div className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-popover/85 backdrop-blur-sm sm:left-4 sm:top-4 sm:h-9 sm:w-9">
+          <Icon className="h-4 w-4 text-primary" strokeWidth={2.2} />
         </div>
 
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4">
-          <p className="font-display text-3xl font-bold text-solar sm:text-4xl">
+          <p className="stat-value text-3xl sm:text-4xl">
             <AnimatedCounter value={problem.value} suffix={problem.suffix} />
           </p>
         </div>
@@ -151,10 +151,10 @@ function FeaturedProblem({
         transition={{ duration: 0.35, ease }}
       />
 
-      <h3 className="mt-3 shrink-0 font-display text-base text-mist sm:text-lg">
+      <h3 className="mt-3 shrink-0 font-display text-base text-foreground sm:text-lg">
         {problem.title}
       </h3>
-      <p className="mt-1 shrink-0 text-xs leading-relaxed text-fog sm:text-sm">
+      <p className="mt-1 shrink-0 text-xs leading-relaxed text-muted-foreground sm:text-sm">
         {problem.copy}
       </p>
     </motion.article>
@@ -166,9 +166,9 @@ export default function Problem() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="problem" className="section-shell overflow-hidden bg-canopy">
+    <section id="problem" className="section-shell overflow-hidden bg-card">
       <div className="noise-layer" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-15" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
 
       <div className="relative mx-auto w-full max-w-7xl">
         <SectionLabel>PROBLEM</SectionLabel>
@@ -183,14 +183,13 @@ export default function Problem() {
             transition={{ duration: 0.65, ease }}
             className="relative flex min-h-[380px] flex-col lg:min-h-[520px]"
           >
-            <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-br from-data/10 via-leaf/5 to-transparent blur-2xl" />
-
-            <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-leaf/25 bg-soil shadow-[0_0_60px_rgba(0,0,0,0.35)]">
+            
+            <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-xl">
               <div
                 className="pointer-events-none absolute left-0 top-0 z-10 h-28 w-28 opacity-30 sm:h-36 sm:w-36"
                 style={{
                   backgroundImage:
-                    "linear-gradient(rgba(0,255,179,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,179,0.4) 1px, transparent 1px)",
+                    "linear-gradient(color-mix(in oklab, var(--chart-2) 45%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--chart-2) 45%, transparent) 1px, transparent 1px)",
                   backgroundSize: "14px 14px",
                   maskImage:
                     "linear-gradient(135deg, black 40%, transparent 70%)",
@@ -206,7 +205,7 @@ export default function Problem() {
                   className="object-cover"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-soil via-soil/25 to-soil/5" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/70 to-transparent" />
               </div>
 
               <motion.div
@@ -214,15 +213,15 @@ export default function Problem() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.35, duration: 0.5, ease }}
-                className="absolute bottom-4 left-4 right-4 rounded-xl border border-leaf/30 bg-soil/90 p-4 backdrop-blur-md sm:bottom-5 sm:left-5 sm:p-5"
+                className="absolute bottom-4 left-4 right-4 rounded-xl border border-border bg-popover/92 p-4 backdrop-blur-md sm:bottom-5 sm:left-5 sm:p-5"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-data">
+                <p className="eyebrow tracking-[0.2em]">
                   Dhaka · Unused capacity
                 </p>
-                <p className="mt-1 font-display text-2xl font-semibold text-mist sm:text-3xl">
+                <p className="mt-1 font-display text-2xl font-semibold text-foreground sm:text-3xl">
                   <AnimatedCounter value={875} suffix="M" /> sq ft idle
                 </p>
-                <p className="mt-1 text-xs text-fog sm:text-sm">
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                   Rooftop farmland waiting to feed the city
                 </p>
               </motion.div>
@@ -236,7 +235,7 @@ export default function Problem() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease }}
-              className="font-display text-4xl font-semibold leading-[1.05] text-mist sm:text-5xl"
+              className="font-display text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl"
             >
               Problem
             </motion.p>
@@ -246,7 +245,7 @@ export default function Problem() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.08, ease }}
-              className="mt-4 max-w-xl text-base leading-relaxed text-fog sm:text-lg"
+              className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
               Wasted space, adulterated supply, and middlemen markups are
               silently starving Bangladesh&apos;s cities of safe, affordable
@@ -274,22 +273,20 @@ export default function Problem() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6, delay: 0.15, ease }}
-          className="relative mt-10 overflow-hidden rounded-2xl border border-leaf/20 bg-soil/80 p-5 sm:mt-12 sm:p-7 lg:p-8"
+          className="surface relative mt-12 overflow-hidden p-5 sm:mt-14 sm:p-7 lg:p-8"
         >
-          <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-20" />
-          <div className="pointer-events-none absolute -left-20 top-0 h-48 w-48 rounded-full bg-data/5 blur-3xl" />
-          <div className="pointer-events-none absolute -right-16 bottom-0 h-40 w-40 rounded-full bg-solar/5 blur-3xl" />
-
+          <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
+          
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-data sm:text-xs">
+              <p className="eyebrow tracking-[0.25em] sm:text-[11px]">
                 The crisis runs deeper
               </p>
-              <p className="mt-1 font-display text-xl text-mist sm:text-2xl lg:text-3xl">
+              <p className="mt-1 font-display text-xl text-foreground sm:text-2xl lg:text-3xl">
                 Three more forces blocking food security
               </p>
             </div>
-            <span className="w-fit shrink-0 rounded-full border border-leaf/20 bg-canopy/60 px-3 py-1.5 text-xs text-fog">
+            <span className="chip shrink-0 py-1.5">
               Systemic · Structural · Urgent
             </span>
           </div>
@@ -308,23 +305,23 @@ export default function Problem() {
                     delay: reduceMotion ? 0 : 0.12 + index * 0.1,
                   }}
                   whileHover={reduceMotion ? {} : { y: -4 }}
-                  className="group rounded-xl border border-leaf/15 bg-canopy/40 p-5 transition hover:border-leaf/30 hover:bg-canopy/55 sm:p-6"
+                  className="group rounded-xl border border-border bg-muted p-5 transition-colors duration-300 hover:border-primary/30 hover:bg-muted sm:p-6"
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-leaf/20 bg-soil/60 text-leaf transition group-hover:border-leaf/35 group-hover:bg-leaf/10">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary/15">
                       <Icon className="h-5 w-5" strokeWidth={2.2} />
                     </div>
-                    <p className="font-display text-3xl font-bold text-solar sm:text-4xl">
+                    <p className="stat-value text-3xl sm:text-4xl">
                       <AnimatedCounter
                         value={item.value}
                         suffix={item.suffix}
                       />
                     </p>
                   </div>
-                  <h4 className="mt-4 font-display text-lg text-mist">
+                  <h4 className="mt-4 font-display text-lg text-foreground">
                     {item.title}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-fog">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {item.copy}
                   </p>
                 </motion.article>

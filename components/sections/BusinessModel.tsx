@@ -20,20 +20,20 @@ const streams = [
 
 export default function BusinessModel() {
   return (
-    <section id="business-model" className="section-shell bg-soil">
-      <div className="mx-auto w-full max-w-7xl">
+    <section id="business-model" className="section-shell bg-background">
+      <div className="section-container">
         <SectionLabel>BUSINESS MODEL</SectionLabel>
         <h2 className="section-title mt-4">Farmex Connects Rooftop Farms to Doorsteps</h2>
         <p className="section-copy mt-4">
           Cutting middlemen, ensuring freshness, and earning 10% on every clean transaction.
         </p>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-3 lg:gap-5">
           {streams.map((stream) => (
-            <article key={stream.title} className="rounded-2xl border border-leaf/20 bg-canopy/50 p-6">
-              <p className="font-display text-2xl text-mist">{stream.title}</p>
-              <p className="mt-3 text-fog">{stream.copy}</p>
-              <p className="mt-5 font-mono text-xs uppercase tracking-[0.15em] text-solar">{stream.metric}</p>
+            <article key={stream.title} className="surface-interactive flex flex-col p-6">
+              <h3 className="font-display text-xl font-semibold text-foreground sm:text-2xl">{stream.title}</h3>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground sm:text-base">{stream.copy}</p>
+              <p className="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-chart-3">{stream.metric}</p>
             </article>
           ))}
         </div>

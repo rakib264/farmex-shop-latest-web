@@ -2,42 +2,306 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   FARMEX DESIGN TOKENS  —  "Minimal Forest"  (single permanent theme)
+   ───────────────────────────────────────────────────────────────────────────
+   A bright, calm, low-chroma light palette: warm paper page, pure-white cards,
+   deep forest ink. Declared once on :root in tweakcn token format - there is
+   no theme attribute, no switcher and no client-side theme state, so the first
+   paint is always final (nothing to hydrate, nothing to flash).
+
+   The Tailwind mapping layer (the `@theme inline` equivalent for Tailwind v3,
+   which has no such at-rule) lives in `tailwind.config.ts` under `TOKEN MAP`
+   and points every utility at these vars: `bg-background`, `text-foreground`,
+   `border-border`, `text-chart-3`, …
+
+   Contrast budget - every text pair clears WCAG AA, body copy clears AAA:
+     foreground / background ........ 16.1:1
+     muted-foreground / background ... 7.4:1   (secondary copy, eyebrows)
+     primary / background ............ 6.7:1   (links, labels)
+     chart-2 / chart-3 on card ....... 6.8:1   (data + stat accents)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 :root {
-  color-scheme: dark;
+  --background: oklch(0.9720 0.0060 135);
+  --foreground: oklch(0.2150 0.0180 150);
+
+  --card: oklch(1.0000 0 0);
+  --card-foreground: oklch(0.2150 0.0180 150);
+
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.2150 0.0180 150);
+
+  --primary: oklch(0.4450 0.0980 152);
+  --primary-foreground: oklch(0.9900 0.0040 130);
+
+  --secondary: oklch(0.9380 0.0150 140);
+  --secondary-foreground: oklch(0.2600 0.0230 150);
+
+  --muted: oklch(0.9560 0.0090 138);
+  --muted-foreground: oklch(0.4300 0.0200 152);
+
+  --accent: oklch(0.9180 0.0230 146);
+  --accent-foreground: oklch(0.2500 0.0260 150);
+
+  --destructive: oklch(0.5200 0.1900 27);
+  --destructive-foreground: oklch(0.9900 0.0040 130);
+
+  --border: oklch(0.8860 0.0110 140);
+  --input: oklch(0.8860 0.0110 140);
+  --ring: oklch(0.4450 0.0980 152);
+
+  --chart-1: oklch(0.4450 0.0980 152);
+  --chart-2: oklch(0.4620 0.0820 212);
+  --chart-3: oklch(0.4780 0.0960 70);
+  --chart-4: oklch(0.4900 0.0950 258);
+  --chart-5: oklch(0.4600 0.0980 330);
+
+  --sidebar: oklch(1.0000 0 0);
+  --sidebar-foreground: oklch(0.2150 0.0180 150);
+  --sidebar-primary: oklch(0.4450 0.0980 152);
+  --sidebar-primary-foreground: oklch(0.9900 0.0040 130);
+  --sidebar-accent: oklch(0.9380 0.0180 146);
+  --sidebar-accent-foreground: oklch(0.2500 0.0260 150);
+  --sidebar-border: oklch(0.8860 0.0110 140);
+  --sidebar-ring: oklch(0.4450 0.0980 152);
+
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--ff-display), var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-stat: var(--ff-stat), var(--ff-display), sans-serif;
+
+  --radius: 0.75rem;
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Soft, tinted elevation - depth from shadow + hairline, never from glare. */
+  --shadow-2xs: 0 1px 2px 0 oklch(0.2150 0.0180 150 / 0.04);
+  --shadow-xs: 0 1px 3px 0 oklch(0.2150 0.0180 150 / 0.05);
+  --shadow-sm: 0 1px 2px 0 oklch(0.2150 0.0180 150 / 0.06), 0 1px 2px -1px oklch(0.2150 0.0180 150 / 0.05);
+  --shadow: 0 2px 6px -1px oklch(0.2150 0.0180 150 / 0.07), 0 1px 2px -1px oklch(0.2150 0.0180 150 / 0.05);
+  --shadow-md: 0 6px 14px -4px oklch(0.2150 0.0180 150 / 0.08), 0 2px 4px -2px oklch(0.2150 0.0180 150 / 0.06);
+  --shadow-lg: 0 14px 32px -10px oklch(0.2150 0.0180 150 / 0.10), 0 4px 8px -4px oklch(0.2150 0.0180 150 / 0.06);
+  --shadow-xl: 0 24px 52px -16px oklch(0.2150 0.0180 150 / 0.13), 0 8px 16px -8px oklch(0.2150 0.0180 150 / 0.07);
+  --shadow-2xl: 0 36px 88px -28px oklch(0.2150 0.0180 150 / 0.18);
+
+  /* Surface + texture */
+  --surface-raised: oklch(0.9600 0.0070 138);
+  --hairline: oklch(0.2150 0.0180 150 / 0.10);
+  --noise-color: oklch(0.2150 0.0180 150);
+  --noise-opacity: 0.014;
+  --grid-line: oklch(0.4300 0.0200 152 / 0.06);
+  --scrim: oklch(0.9720 0.0060 135 / 0.80);
+
+  /* Accent lighting - deliberately restrained on a light ground. */
+  --glow-soft: 0 10px 26px -14px color-mix(in oklab, var(--primary) 24%, transparent);
+  --glow-primary: 0 12px 30px -16px color-mix(in oklab, var(--primary) 28%, transparent);
+  --glow-strong: 0 0 22px -8px color-mix(in oklab, var(--primary) 26%, transparent);
+  --glow-accent: 0 10px 26px -14px color-mix(in oklab, var(--chart-3) 22%, transparent);
+  --glow-data: 0 10px 26px -14px color-mix(in oklab, var(--chart-2) 20%, transparent);
+
+  /* Impact map network.
+     bd-map.png is a flat #595959 silhouette, so it is knocked back to a pale
+     ground and the links carry the contrast: a light casing separates each
+     line from the map beneath it, then a solid green stroke on top. Ratios:
+     link/map 4.1:1, link/card 6.3:1 - readable everywhere, no neon. */
+  --impact-map-opacity: 0.28;
+  --impact-link: var(--primary);
+  --impact-link-casing: oklch(1 0 0 / 0.92);
+  --impact-pulse: oklch(0.6350 0.1520 150);
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body {
-  min-height: 100vh;
-  background-color: #0d1a0e;
-  color: #e8f5ec;
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  html {
+    color-scheme: light;
+    /* Fixed navbar is 5rem tall - keep in-page anchors clear of it. */
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-normal);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Typographic rhythm: tighter tracking as display sizes grow. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.028em;
+  }
+
+  h2 {
+    letter-spacing: -0.022em;
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.014em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 30%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  * {
+    scrollbar-color: var(--border) transparent;
+    scrollbar-width: thin;
+  }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPONENT PRIMITIVES  —  one surface + button language for the whole site
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 @layer components {
+  /* ── Section scaffolding ── */
   .section-shell {
-    @apply relative overflow-hidden px-5 py-20 sm:px-8 md:px-12 lg:px-16;
+    @apply relative overflow-hidden px-5 py-20 sm:px-8 sm:py-24 md:px-12 lg:px-16 lg:py-28;
+  }
+
+  .section-container {
+    @apply relative mx-auto w-full max-w-7xl;
   }
 
   .section-title {
-    @apply font-display text-3xl font-semibold leading-tight text-mist sm:text-4xl lg:text-5xl;
+    @apply font-display text-[1.75rem] font-semibold leading-[1.1] text-foreground sm:text-4xl lg:text-[2.75rem];
   }
 
   .section-copy {
-    @apply max-w-3xl text-base leading-relaxed text-fog;
+    @apply max-w-2xl text-base leading-[1.7] text-muted-foreground sm:text-[1.0625rem];
+  }
+
+  /* Micro-label. Medium weight + tighter tracking so 10px still reads cleanly
+     on a light ground; `muted-foreground` here is 7.4:1, not a faint grey. */
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground;
+  }
+
+  /* ── Surfaces ── */
+  .surface {
+    @apply rounded-2xl border border-border bg-card shadow-sm;
+  }
+
+  /* Interactive card: one hover language everywhere - lift + hairline, no glare. */
+  .surface-interactive {
+    @apply surface transition-[transform,border-color,box-shadow,background-color] duration-300 ease-premium;
+  }
+
+  .surface-interactive:hover {
+    @apply -translate-y-0.5 border-primary/30 shadow-md;
+  }
+
+  .hairline-top {
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--primary) 22%, transparent),
+      transparent
+    );
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-display text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-premium;
+  }
+
+  .btn:active {
+    @apply translate-y-px;
+  }
+
+  .btn-md {
+    @apply px-5 py-2.5;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 sm:text-base;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground shadow-xs;
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(in oklab, var(--primary) 88%, var(--foreground));
+    box-shadow: var(--glow-soft);
+  }
+
+  .btn-secondary {
+    @apply border border-border bg-card font-semibold text-foreground shadow-2xs;
+  }
+
+  .btn-secondary:hover {
+    @apply border-primary/40 bg-muted;
+  }
+
+  /* ── Chips / pills ── */
+  .chip {
+    @apply inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground;
+  }
+
+  .chip-primary {
+    @apply inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary;
+  }
+
+  /* Numeric callout - stats read as ink, never as a tinted wash. */
+  .stat-value {
+    @apply font-display font-semibold tracking-tight text-foreground;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEXTURE / ATMOSPHERE  (tokenized, dialled right back for a calm light ground)
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .noise-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.03;
-  background-image: radial-gradient(circle at 30% 30%, #ffffff 0.4px, transparent 0.4px);
+  opacity: var(--noise-opacity);
+  background-image: radial-gradient(circle at 30% 30%, var(--noise-color) 0.4px, transparent 0.4px);
   background-size: 3px 3px;
 }
 
 .grid-overlay {
-  background-size: 36px 36px;
+  background-size: 40px 40px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .hero-play-ring {
   animation: hero-play-pulse 2.4s ease-out infinite;
@@ -50,7 +314,7 @@ body {
 @keyframes hero-play-pulse {
   0% {
     transform: scale(1);
-    opacity: 0.55;
+    opacity: 0.5;
   }
   100% {
     transform: scale(1.55);
@@ -76,12 +340,9 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-play-ring,
-  .hero-scroll-line {
-    animation: none;
-  }
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   MARQUEE
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .marquee-track {
   display: flex;
@@ -92,35 +353,19 @@ body {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none !important;
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .partners-marquee .marquee-clone {
-    display: none;
-  }
-
-  .impact-path-pulse {
-    animation: none;
-    opacity: 0.4;
-  }
-
-  .impact-node-ring {
-    animation: none;
-  }
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMPACT MAP
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 @keyframes impact-path-travel {
   0% {
     stroke-dashoffset: 120;
     opacity: 0;
   }
-  15% {
+  12% {
+    opacity: 1;
+  }
+  80% {
     opacity: 1;
   }
   100% {
@@ -130,13 +375,14 @@ body {
 }
 
 .impact-path-pulse {
+  stroke: var(--impact-pulse);
   animation: impact-path-travel 2.8s ease-in-out infinite;
 }
 
 @keyframes impact-node-pulse {
   0% {
     transform: scale(1);
-    opacity: 0.65;
+    opacity: 0.6;
   }
   50% {
     transform: scale(1.55);
@@ -152,16 +398,22 @@ body {
   animation: impact-node-pulse 2.2s ease-out infinite;
 }
 
-/* ── Traction bento stats ── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   TRACTION BENTO STATS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .traction-stat-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, #1e4429 0%, #1a3d22 48%, #17361f 100%);
-  border: 1px solid rgba(255, 220, 80, 0.15);
-  border-radius: 1.125rem;
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 220, 80, 0.08);
+  background: linear-gradient(
+    155deg,
+    var(--surface-raised) 0%,
+    var(--card) 55%,
+    color-mix(in oklab, var(--card) 82%, var(--background)) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 0.375rem);
+  box-shadow: var(--shadow-md);
   transition:
     transform 300ms ease,
     border-color 300ms ease,
@@ -173,7 +425,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(74, 222, 128, 0.07) 0%, transparent 52%);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 6%, transparent) 0%, transparent 55%);
   pointer-events: none;
 }
 
@@ -183,13 +435,18 @@ body {
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 220, 80, 0.28), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--chart-3) 30%, transparent), transparent);
   pointer-events: none;
   z-index: 1;
 }
 
 .traction-stat-card--hero {
-  background: linear-gradient(160deg, #224a2e 0%, #1a3d22 45%, #142f1b 100%);
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--surface-raised) 88%, var(--primary)) 0%,
+    var(--card) 50%,
+    color-mix(in oklab, var(--card) 76%, var(--background)) 100%
+  );
 }
 
 .traction-stat-card--hero::after {
@@ -200,23 +457,19 @@ body {
   width: 70%;
   height: 55%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(74, 222, 128, 0.1) 0%, transparent 68%);
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 9%, transparent) 0%, transparent 68%);
   pointer-events: none;
 }
 
 .traction-stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 220, 80, 0.38);
-  box-shadow:
-    0 14px 42px rgba(0, 0, 0, 0.45),
-    0 0 28px rgba(255, 220, 80, 0.06),
-    inset 0 1px 0 rgba(255, 220, 80, 0.16);
+  border-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  box-shadow: var(--shadow-lg);
 }
 
 .traction-stat-card:hover .traction-stat-icon-badge {
-  border-color: rgba(74, 222, 128, 0.45);
-  background: rgba(74, 222, 128, 0.12);
-  box-shadow: 0 0 24px rgba(74, 222, 128, 0.12);
+  border-color: color-mix(in oklab, var(--primary) 42%, transparent);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
 }
 
 .traction-stat-icon-badge {
@@ -229,14 +482,12 @@ body {
   justify-content: center;
   width: 2.875rem;
   height: 2.875rem;
-  border-radius: 0.875rem;
-  background: rgba(74, 222, 128, 0.07);
-  border: 1px solid rgba(74, 222, 128, 0.22);
-  box-shadow: 0 0 18px rgba(74, 222, 128, 0.06);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
   transition:
     border-color 300ms ease,
-    background 300ms ease,
-    box-shadow 300ms ease;
+    background 300ms ease;
 }
 
 .traction-stat-icon-badge svg {
@@ -248,7 +499,7 @@ body {
 .traction-stat-icon-badge--hero {
   width: 3.25rem;
   height: 3.25rem;
-  border-radius: 1rem;
+  border-radius: calc(var(--radius) + 0.25rem);
 }
 
 .traction-stat-icon-badge--hero svg {
@@ -262,7 +513,7 @@ body {
     top: 1rem;
     width: 2.625rem;
     height: 2.625rem;
-    border-radius: 0.75rem;
+    border-radius: calc(var(--radius) - 0.125rem);
   }
 
   .traction-stat-icon-badge svg {
@@ -327,27 +578,20 @@ body {
   }
 }
 
-.traction-stat-card__noise {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: overlay;
-}
-
 .traction-stat-number {
-  font-family: var(--font-stat), sans-serif;
+  font-family: var(--font-stat);
   font-weight: 800;
-  color: #f5f0e0;
+  color: var(--foreground);
   font-variant-numeric: tabular-nums;
   line-height: 0.95;
+  letter-spacing: -0.01em;
 }
 
 .traction-stat-label {
   font-size: clamp(0.625rem, 2.8vw, 0.6875rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(168, 197, 176, 0.85);
+  color: var(--muted-foreground);
   line-height: 1.45;
 }
 
@@ -359,12 +603,12 @@ body {
 
 .traction-satisfaction-arc {
   fill: none;
-  stroke: #4ade80;
+  stroke: var(--primary);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 339.292;
   stroke-dashoffset: 339.292;
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .traction-satisfaction-arc.is-visible {
@@ -385,7 +629,7 @@ body {
   height: 4.75rem;
   transform: translateY(-50%);
   pointer-events: none;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .traction-satisfaction-ring svg {
@@ -399,7 +643,7 @@ body {
     right: 0;
     width: 6.25rem;
     height: 6.25rem;
-    opacity: 0.88;
+    opacity: 0.9;
   }
 }
 
@@ -408,7 +652,7 @@ body {
     right: 0.25rem;
     width: 7.25rem;
     height: 7.25rem;
-    opacity: 0.92;
+    opacity: 0.94;
   }
 }
 
@@ -419,17 +663,6 @@ body {
 @media (min-width: 640px) {
   .traction-bento__satisfaction {
     min-height: 168px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .traction-satisfaction-arc.is-visible {
-    animation: none;
-    stroke-dashoffset: 16.965;
-  }
-
-  .traction-stat-card:hover {
-    transform: none;
   }
 }
 
@@ -508,5 +741,53 @@ body {
       "customers customers categories"
       "satisfaction satisfaction community"
       "farms farms community";
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-play-ring,
+  .hero-scroll-line,
+  .impact-node-ring {
+    animation: none;
+  }
+
+  .impact-path-pulse {
+    animation: none;
+    opacity: 0;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .partners-marquee .marquee-clone {
+    display: none;
+  }
+
+  .traction-satisfaction-arc.is-visible {
+    animation: none;
+    stroke-dashoffset: 16.965;
+  }
+
+  .traction-stat-card:hover,
+  .surface-interactive:hover,
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+
+  /* Framer Motion animations are gated per-section via useReducedMotion();
+     this covers the CSS-only ones. */
+  .animate-ping,
+  .animate-marquee {
+    animation: none !important;
   }
 }

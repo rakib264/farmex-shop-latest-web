@@ -1,24 +1,43 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, DM_Sans, Space_Grotesk } from "next/font/google";
+import {
+  Barlow_Condensed,
+  DM_Sans,
+  JetBrains_Mono,
+  Space_Grotesk,
+} from "next/font/google";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import "./globals.css";
 
+/**
+ * Font sources are exposed as `--ff-*` and consumed by the `--font-*` design
+ * tokens in globals.css, so typography stays part of the theme layer.
+ */
 const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+  variable: "--ff-display",
+  display: "swap",
 });
 
 const body = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-body",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--ff-body",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--ff-mono",
+  display: "swap",
 });
 
 const stat = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["800"],
-  variable: "--font-stat",
+  weight: ["700", "800"],
+  variable: "--ff-stat",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -41,8 +60,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${stat.variable} scroll-smooth`}>
-      <body className="bg-soil font-sans text-mist antialiased">
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable} ${stat.variable} scroll-smooth`}
+    >
+      <body className="bg-background font-sans text-foreground antialiased">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

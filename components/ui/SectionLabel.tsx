@@ -9,7 +9,7 @@ export default function SectionLabel({ children, className }: SectionLabelProps)
   return (
     <p
       className={cn(
-        "inline-flex items-center border-l-2 border-leaf pl-3 font-display text-[10px] uppercase tracking-[0.4em] text-data",
+        "inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.32em] text-primary before:h-3 before:w-0.5 before:rounded-full before:bg-primary before:content-['']",
         className,
       )}
     >

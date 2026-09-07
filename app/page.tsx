@@ -17,7 +17,7 @@ import {
 
 export default function Home() {
   return (
-    <div className="bg-soil text-mist">
+    <div className="bg-background text-foreground">
       <Navbar />
       <main>
         <Hero />

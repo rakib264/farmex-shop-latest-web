@@ -148,7 +148,7 @@ function HotspotMarker({
         scale: isDimmed ? 0.92 : 1,
       }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-1 focus-visible:ring-offset-soil sm:h-11 sm:w-11"
+      className="absolute z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-background sm:h-11 sm:w-11"
       style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
       onMouseEnter={onActivate}
       onFocus={onActivate}
@@ -157,7 +157,7 @@ function HotspotMarker({
       {!reduceMotion && !isDimmed && (
         <>
           <motion.span
-            className="pointer-events-none absolute inset-0 rounded-full border border-leaf/25"
+            className="pointer-events-none absolute inset-0 rounded-full border border-primary/25"
             animate={{
               scale: isActive ? [1, 1.55] : [1, 1.45],
               opacity: isActive ? [0.45, 0] : [0.28, 0],
@@ -170,7 +170,7 @@ function HotspotMarker({
             }}
           />
           <motion.span
-            className="pointer-events-none absolute inset-0 rounded-full bg-leaf/10"
+            className="pointer-events-none absolute inset-0 rounded-full bg-primary/10"
             animate={{
               scale: isActive ? [0.85, 1.35] : [0.9, 1.2],
               opacity: isActive ? [0.35, 0] : [0.2, 0],
@@ -215,8 +215,8 @@ function HotspotMarker({
         className={cn(
           "relative flex h-7 w-7 items-center justify-center rounded-full border-2 backdrop-blur-md sm:h-9 sm:w-9",
           isActive
-            ? "border-leaf bg-leaf/30 text-mist shadow-[0_0_20px_rgba(46,204,113,0.45)]"
-            : "border-leaf/50 bg-soil/85 text-leaf shadow-[0_0_10px_rgba(46,204,113,0.15)]",
+            ? "border-primary bg-primary text-primary-foreground shadow-md"
+            : "border-primary/40 bg-card text-primary shadow-xs",
         )}
       >
         <Icon className="h-3 w-3 sm:h-4 sm:w-4" strokeWidth={2.2} />
@@ -229,7 +229,7 @@ function HotspotMarker({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.94 }}
             transition={springSoft}
-            className="pointer-events-none absolute left-1/2 top-[calc(100%+4px)] z-20 w-max max-w-[160px] -translate-x-1/2 whitespace-nowrap rounded-lg border border-leaf/35 bg-soil/95 px-2 py-0.5 text-center text-[10px] font-medium text-mist shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md sm:top-[calc(100%+6px)] sm:max-w-[180px] sm:px-2.5 sm:py-1 sm:text-xs"
+            className="pointer-events-none absolute left-1/2 top-[calc(100%+4px)] z-20 w-max max-w-[160px] -translate-x-1/2 whitespace-nowrap rounded-lg border border-primary/35 bg-background/95 px-2 py-0.5 text-center text-[10px] font-medium text-foreground shadow-lg backdrop-blur-md sm:top-[calc(100%+6px)] sm:max-w-[180px] sm:px-2.5 sm:py-1 sm:text-xs"
           >
             {spot.label}
           </motion.span>
@@ -250,25 +250,25 @@ export default function FarmSystemMap() {
     <div className="flex h-full min-w-0 flex-col md:w-full">
       <div className="mb-4 flex min-h-[52px] flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-data">
+          <p className="eyebrow text-[11px] tracking-[0.2em]">
             Interactive system map
           </p>
-          <p className="mt-1 text-sm text-fog">
+          <p className="mt-1 text-sm text-muted-foreground">
             Hover or tap each node to explore RAS &amp; aquaponics components
           </p>
         </div>
-        <span className="shrink-0 rounded-full border border-leaf/25 bg-canopy/60 px-3 py-1 text-xs text-fog">
+        <span className="shrink-0 rounded-full border border-primary/25 bg-card/60 px-3 py-1 text-xs text-muted-foreground">
           7 integrated modules
         </span>
       </div>
 
       <div
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-leaf/25 bg-gradient-to-br from-canopy/50 via-soil/80 to-canopy/40 p-3 sm:p-4"
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-card/50 via-background/80 to-card/40 p-3 sm:p-4"
         onMouseLeave={clearActive}
       >
-        <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-40" />
-        <div className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-leaf/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-10 -right-10 h-48 w-48 rounded-full bg-data/10 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 bg-grid-overlay opacity-70" />
+        <div className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-10 -right-10 h-48 w-48 rounded-full bg-chart-2/10 blur-3xl" />
 
         {/*
           Aspect-ratio box locks hotspot % coords to the image pixels.
@@ -303,7 +303,7 @@ export default function FarmSystemMap() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="pointer-events-none absolute inset-0 bg-soil/15"
+                  className="pointer-events-none absolute inset-0 bg-muted"
                 />
               )}
             </AnimatePresence>
@@ -317,7 +317,7 @@ export default function FarmSystemMap() {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="pointer-events-none absolute inset-0"
                   style={{
-                    background: `radial-gradient(circle at ${active.x}% ${active.y}%, rgba(46,204,113,0.22) 0%, transparent 42%)`,
+                    background: `radial-gradient(circle at ${active.x}% ${active.y}%, color-mix(in oklab, var(--primary) 24%, transparent) 0%, transparent 42%)`,
                   }}
                 />
               )}
@@ -346,11 +346,11 @@ export default function FarmSystemMap() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={springSoft}
-                className="overflow-hidden rounded-xl border border-leaf/25 bg-soil/90 p-3.5 backdrop-blur-sm sm:p-4"
+                className="overflow-hidden rounded-xl border border-primary/25 bg-background/90 p-3.5 backdrop-blur-sm sm:p-4"
               >
-                <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-leaf/10 blur-2xl" />
+                <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/10 blur-2xl" />
                 <div className="relative flex items-start gap-3 sm:gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-leaf/30 bg-leaf/10 text-leaf sm:h-11 sm:w-11">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary sm:h-11 sm:w-11">
                     <active.icon
                       className="h-4 w-4 sm:h-5 sm:w-5"
                       strokeWidth={2.2}
@@ -358,14 +358,14 @@ export default function FarmSystemMap() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-display text-base text-mist sm:text-lg">
+                      <h4 className="font-display text-base text-foreground sm:text-lg">
                         {active.label}
                       </h4>
-                      <span className="rounded-full bg-data/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-data">
+                      <span className="rounded-full bg-chart-2/10 px-2 py-0.5 eyebrow tracking-wider">
                         {active.tag}
                       </span>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-fog sm:text-sm">
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {active.description}
                     </p>
                   </div>
@@ -378,11 +378,11 @@ export default function FarmSystemMap() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="flex h-full items-center justify-center px-2 text-center text-sm text-fog/70"
+                className="flex h-full items-center justify-center px-2 text-center text-sm text-muted-foreground"
               >
                 <span className="inline-flex items-center gap-2">
                   <motion.span
-                    className="inline-block h-2 w-2 rounded-full bg-leaf"
+                    className="inline-block h-2 w-2 rounded-full bg-primary"
                     animate={reduceMotion ? {} : { opacity: [0.5, 1, 0.5] }}
                     transition={{
                       duration: 2.4,

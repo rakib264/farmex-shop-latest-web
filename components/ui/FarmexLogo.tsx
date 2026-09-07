@@ -16,8 +16,8 @@ type FarmexLogoProps = {
 };
 
 const variantClasses: Record<FarmexLogoVariant, string> = {
-  nav: "h-12 w-auto sm:h-[3.25rem] md:h-14",
-  footer: "h-14 w-auto sm:h-16 md:h-[4.25rem]",
+  nav: "h-10 w-auto sm:h-11 md:h-12",
+  footer: "h-12 w-auto sm:h-14 md:h-16",
 };
 
 export default function FarmexLogo({
@@ -27,23 +27,25 @@ export default function FarmexLogo({
   asLink = false,
 }: FarmexLogoProps) {
   const image = (
-    <Image
-      src={LOGO_SRC}
-      alt="Farmex Shop - Everyone can be a little green"
-      width={LOGO_WIDTH}
-      height={LOGO_HEIGHT}
-      priority={priority}
-      sizes={
-        variant === "nav"
-          ? "(max-width: 768px) 200px, 250px"
-          : "(max-width: 768px) 240px, 300px"
-      }
-      className={cn(
-        "block h-auto max-w-none object-contain object-left",
-        variantClasses[variant],
-        className,
-      )}
-    />
+    <span className="inline-flex items-center">
+      <Image
+        src={LOGO_SRC}
+        alt="Farmex Shop - Everyone can be a little green"
+        width={LOGO_WIDTH}
+        height={LOGO_HEIGHT}
+        priority={priority}
+        sizes={
+          variant === "nav"
+            ? "(max-width: 768px) 200px, 250px"
+            : "(max-width: 768px) 240px, 300px"
+        }
+        className={cn(
+          "block h-auto max-w-none object-contain object-left",
+          variantClasses[variant],
+          className,
+        )}
+      />
+    </span>
   );
 
   if (asLink) {
